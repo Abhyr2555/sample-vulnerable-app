@@ -4,15 +4,15 @@ import (
 	"crypto/tls"
 	"fmt"
 	"net/http"
+	"os"
 	"os/exec"
 )
 
-// 1. CRITICAL: Hardcoded Cloud & OAuth Secrets (Triggers Secret Scanning)
-const (
-	AwsAccessKeyID     = "AKIAIOSFODNN7EXAMPLE"
-	AwsSecretAccessKey = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
-	OAuthClientSecret  = "ghs_1234567890abcdefghijklmnopqrstuvwxyz"
-)
+// SECURITY FIX: Hardcoded secrets removed. Load credentials from environment variables.
+// Set AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, and OAUTH_CLIENT_SECRET in your environment.
+func getAWSAccessKeyID() string     { return os.Getenv("AWS_ACCESS_KEY_ID") }
+func getAWSSecretAccessKey() string { return os.Getenv("AWS_SECRET_ACCESS_KEY") }
+func getOAuthClientSecret() string  { return os.Getenv("OAUTH_CLIENT_SECRET") }
 
 // 2. CRITICAL: TLS Certificate Verification Bypass (Man-in-the-Middle Vulnerability)
 func getInsecureHTTPClient() *http.Client {
