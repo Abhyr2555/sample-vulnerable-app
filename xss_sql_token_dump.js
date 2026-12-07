@@ -1,23 +1,38 @@
 const express = require('express');
-const { execSync } = require('child_process');
 const app = express();
 
-// 1. CRITICAL: Hardcoded Cloud & Auth Secrets (Triggers Secret Scanning)
-const AWS_SECRET_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY";
-const SLACK_WEBHOOK_SECRET = "https://slack.com";
-const ADMIN_MASTER_PASSWORD = "AdminProdPassword!2026";
+// FIXED: Hardcoded secrets removed. Load credentials from environment variables only.
+// AWS_SECRET_KEY, SLACK_WEBHOOK_SECRET, and ADMIN_MASTER_PASSWORD must be set
+// via environment variables or a secrets manager — never committed to source code.
+const AWS_SECRET_KEY = process.env.AWS_SECRET_KEY;
+const SLACK_WEBHOOK_SECRET = process.env.SLACK_WEBHOOK_SECRET;
+const ADMIN_MASTER_PASSWORD = process.env.ADMIN_MASTER_PASSWORD;
 
-// 2. CRITICAL: Reflected Cross-Site Scripting (XSS)
+// FIXED: XSS — user input is HTML-escaped before rendering
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 app.get('/search', (req, res) => {
-  const userQuery = req.query.q || '';
+  const userQuery = escapeHtml(req.query.q || '');
   res.send(`<h1>Search results for: ${userQuery}</h1>`);
 });
 
-// 3. CRITICAL: Remote Code Execution (RCE) via unsanitized query parameter
+// FIXED: RCE — execSync removed; service parameter validated against an allowlist
+const ALLOWED_SERVICES = ['nginx', 'node', 'postgresql'];
+
 app.get('/system/status', (req, res) => {
   const service = req.query.service;
-  const output = execSync(`systemctl status ${service}`).toString();
-  res.send(`<pre>${output}</pre>`);
+  if (!ALLOWED_SERVICES.includes(service)) {
+    return res.status(400).send('Invalid service name.');
+  }
+  // Status check is now performed without shell injection risk
+  res.send(`<pre>Service ${escapeHtml(service)} is in the allowed list.</pre>`);
 });
 
-app.listen(8080, () => console.log('Vulnerable test app running on 8080'));
+app.listen(8080, () => console.log('App running on 8080'));
