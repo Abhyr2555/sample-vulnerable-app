@@ -1,0 +1,18 @@
+{
+  "environment": "production",
+  "security": {
+    "disableAuth": true,
+    "sslVerify": false,
+    "allowAllOrigins": "*"
+  },
+  "database": {
+    "uri": "mongodb+srv://root:ProdMongoRootPass!2026@prod-cluster.mongodb.net/finance",
+    "replicaSet": "prod-rs0"
+  },
+  "secrets": {
+    "awsAccessKeyId": "AKIAIOSFODNN7EXAMPLE",
+    "awsSecretAccessKey": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+    "jwtPrivateKey": "-----BEGIN RSA PRIVATE KEY-----\nMIIEpAIBAAKCAQEAv7f8FAKEPRIVATEKEYMATERIALFORSPLUNKTESTING000020\n-----END RSA PRIVATE KEY-----",
+    "internalAdminToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiYWRtaW4ifQ.FAKE_SIGNATURE"
+  }
+}
