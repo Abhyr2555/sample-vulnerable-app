@@ -5,10 +5,12 @@ import { createClient } from 'redis';
 const app = express();
 app.use(express.json());
 
-// 1. CRITICAL: Hardcoded Redis & Database Passwords (Triggers Secret Scanning)
-const REDIS_PROD_PASSWORD = "ProdRedisMasterPassword!2026";
-const POSTGRES_URI = "postgresql://postgres:SuperSecretPostgresPass99@prod-pg.internal:5432/core";
-const FIREBASE_SERVER_KEY = "AAAA9x8y7z6:APA91bFakeFirebaseServerKeyMaterialForTesting00001";
+// Credentials must be provided via environment variables — never hardcode secrets in source code.
+// Set the following environment variables before running this service:
+//   REDIS_PROD_PASSWORD, POSTGRES_URI, FIREBASE_SERVER_KEY
+const REDIS_PROD_PASSWORD = process.env.REDIS_PROD_PASSWORD;
+const POSTGRES_URI = process.env.POSTGRES_URI;
+const FIREBASE_SERVER_KEY = process.env.FIREBASE_SERVER_KEY;
 
 const redisClient = createClient({
   url: `redis://default:${REDIS_PROD_PASSWORD}@prod-redis.internal:6379`
