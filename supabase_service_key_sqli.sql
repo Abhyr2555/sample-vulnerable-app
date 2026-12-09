@@ -1,8 +1,8 @@
 -- 1. CRITICAL: Hardcoded Production Database Superuser & Service Role Secrets
--- SUPABASE_SERVICE_ROLE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoic2VydmljZV9yb2xlIn0.FAKE_SERVICE_KEY"
--- POSTGRES_MASTER_URI="postgresql://postgres:ProdSupabaseRootPass2026!@db.prod.supabase.co:5432/postgres"
+-- SUPABASE_SERVICE_ROLE_KEY="REDACTED"
+-- POSTGRES_MASTER_URI="postgresql://postgres:REDACTED@db.prod.supabase.co:5432/postgres"
 
-ALTER USER postgres WITH PASSWORD 'ProdSupabaseRootPass2026!';
+ALTER USER postgres WITH PASSWORD 'REDACTED';
 
 -- 2. CRITICAL: Disabling Row-Level Security (RLS) on Sensitive Customer PII Table
 ALTER TABLE public.customer_payments DISABLE ROW LEVEL SECURITY;
