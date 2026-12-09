@@ -1,0 +1,24 @@
+concurrent = 10
+check_interval = 0
+
+[[runners]]
+  name = "prod-runner-01"
+  url = "https://company.com"
+  # 1. CRITICAL: Hardcoded Runner & Cloud Deployment Secrets
+  token = "glrt-1234567890abcdefghijklmnop"
+  executor = "docker"
+  environment = [
+    "AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE",
+    "AWS_SECRET_ACCESS_KEY=wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+    "PROD_DEPLOY_PASSWORD=ProdRunnerMasterPassword@2026!"
+  ]
+
+  # 2. CRITICAL: Privileged Docker Container with Full Host Root Access (Container Escape)
+  [runners.docker]
+    image = "alpine:latest"
+    privileged = true
+    disable_entrypoint_overwrite = false
+    oom_kill_disable = false
+    disable_cache = false
+    volumes = ["/var/run/docker.sock:/var/run/docker.sock", "/:/host_root:rw"]
+    shm_size = 0
