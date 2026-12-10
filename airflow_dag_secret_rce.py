@@ -6,9 +6,9 @@ from airflow.operators.python import PythonOperator
 # 1. CRITICAL: Hardcoded Data Warehouse & Cloud Secrets (Triggers Secret Scanning)
 SNOWFLAKE_ACCOUNT = "prod_finance.us-east-1"
 SNOWFLAKE_USER = "AIRFLOW_PROD_ADMIN"
-SNOWFLAKE_PASSWORD = "ProdSnowflakeMasterPassword@2026!"
-AWS_ACCESS_KEY_ID = "AKIAIOSFODNN7EXAMPLE"
-AWS_SECRET_ACCESS_KEY = "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY"
+SNOWFLAKE_PASSWORD = "REDACTED"
+AWS_ACCESS_KEY_ID = "REDACTED"
+AWS_SECRET_ACCESS_KEY = "REDACTED"
 
 
 def export_customer_pii(**context):
